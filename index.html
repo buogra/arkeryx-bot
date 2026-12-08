@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArkeryxBot</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+  code, pre { background: #f3f3f3; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  pre { padding: 0.6rem; }
+  hr { margin: 2rem 0; }
+</style>
+</head>
+<body>
+<h1>ArkeryxBot</h1>
+<p>ArkeryxBot, öğrenci ve genç profesyonellere yönelik fırsatları (staj, burs, yarışma,
+hackathon, eğitim, kuluçka programları) listeleyen Arkeryx uygulamasının tarayıcısıdır.
+User-Agent: <code>ArkeryxBot/1.0</code></p>
+
+<h2>Ne yapar</h2>
+<ul>
+  <li>Yalnızca kurumların herkese açık duyuru sayfalarını ve RSS akışlarını okur. Giriş
+  gerektiren sayfalara girmez, form doldurmaz, sayfadaki betikleri çalıştırmaz.</li>
+  <li>İlanın temel bilgilerini (başlık, tarihler, yer, başvuru bağlantısı, kısa açıklama)
+  alır ve uygulamada her zaman kaynağın kendi sayfasına bağlantı verir. Başvurular kaynağın
+  sitesinde yapılır.</li>
+</ul>
+
+<h2>Nasıl davranır</h2>
+<ul>
+  <li>robots.txt kurallarına uyar; robots.txt'nin 401 veya 403 döndürmesini "erişim yok" sayar.</li>
+  <li>Aynı siteye en az 5 saniye arayla istek atar; <code>Crawl-delay</code> belirtilmişse ona uyar.</li>
+  <li>Değişmemiş sayfaları yeniden indirmez (ETag / Last-Modified ile koşullu istek).</li>
+  <li>Kaynak başına günde yalnızca birkaç istek yapar.</li>
+</ul>
+
+<h2>Engelleme</h2>
+<p>robots.txt dosyanıza şunu eklemeniz yeterlidir:</p>
+<pre>User-agent: ArkeryxBot
+Disallow: /</pre>
+
+<h2>İletişim</h2>
+<p>Sorularınız, tarama sıklığı veya kaldırma talepleriniz için: mbugrademir@outlook.com<br>
+Talepler en geç birkaç gün içinde uygulanır.</p>
+
+<hr>
+<p lang="en"><strong>English:</strong> ArkeryxBot is the crawler of Arkeryx, an app listing
+opportunities for students in Türkiye. It reads only public announcement pages and RSS feeds,
+honors robots.txt, waits at least 5 seconds between requests to a host, uses conditional
+requests and always links back to the source. To block it:
+<code>User-agent: ArkeryxBot</code> / <code>Disallow: /</code>. Contact:mbugrademir@outlook.com</p>
+</body>
+</html>
